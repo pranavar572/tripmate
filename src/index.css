@@ -29,10 +29,12 @@ body {
 .hero-section {
   min-height: 480px;
 background:
-  linear-gradient(rgba(10, 30, 55, 0.35), rgba(10, 30, 55, 0.35)),
-  url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1800&q=85');
-  background-size: cover;
-  background-position: center;
+  linear-gradient(rgba(5, 15, 35, 0.50), rgba(5, 15, 35, 0.50)),
+  url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1800&q=85');
+
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -145,7 +147,7 @@ background:
 }
 
 .travel-banner h2 {
-  font-size: 36px;
+  color: #ffffff;
 }
 
 .travel-banner p {
