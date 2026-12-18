@@ -1,0 +1,435 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f2f7fd;
+  color: #172b4d;
+}
+
+.navbar-brand {
+  color: #172b4d !important;
+  letter-spacing: -1px;
+}
+
+.nav-link {
+  color: #172b4d !important;
+  font-weight: 500;
+}
+
+.nav-link:hover {
+  color: #0d6efd !important;
+}
+
+.hero-section {
+  min-height: 480px;
+background:
+  linear-gradient(rgba(10, 30, 55, 0.35), rgba(10, 30, 55, 0.35)),
+  url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1800&q=85');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+}
+
+.hero-section h1 {
+  font-size: 52px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.hero-section p {
+  font-size: 18px;
+}
+
+.btn-primary {
+  background-color: #1769e0;
+  border-color: #1769e0;
+  border-radius: 8px;
+  padding: 12px 25px;
+}
+
+.destination-card {
+  border: none;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease;
+}
+
+.destination-card:hover {
+  transform: translateY(-6px);
+}
+
+.destination-card img {
+  height: 210px;
+  object-fit: cover;
+}
+
+.destination-card .card-body {
+  padding: 18px;
+}
+
+.destination-card h5 {
+  color: #172b4d;
+}
+
+.destination-card .btn {
+  border-radius: 7px;
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    min-height: 350px;
+  }
+
+  .hero-section h1 {
+    font-size: 35px;
+  }
+
+  .hero-section p {
+    font-size: 15px;
+  }
+}
+
+.reach-card {
+  background-color: #f5f9ff;
+  border-radius: 15px;
+  border: 1px solid #e3edfa;
+  transition: transform 0.3s ease;
+}
+
+.reach-card:hover {
+  transform: translateY(-5px);
+}
+
+.reach-icon {
+  font-size: 42px;
+  color: #1769e0;
+}
+
+.features-section {
+  background-color: #f5f9ff;
+}
+
+.feature-card {
+  background-color: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+}
+
+.feature-card i {
+  font-size: 42px;
+  color: #1769e0;
+}
+
+.travel-banner {
+  padding: 75px 20px;
+  background:
+    linear-gradient(rgba(10, 30, 55, 0.65), rgba(10, 30, 55, 0.65)),
+    url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1600&q=85');
+  background-size: cover;
+  background-position: center;
+}
+
+.travel-banner h2 {
+  font-size: 36px;
+}
+
+.travel-banner p {
+  font-size: 16px;
+}
+
+.travel-banner .btn {
+  border-radius: 8px;
+  padding: 11px 25px;
+}
+
+.footer-section {
+  background-color: #f5f9ff;
+  margin-top: 60px;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links li {
+  margin-bottom: 12px;
+}
+
+.footer-links a {
+  text-decoration: none;
+  color: #52647c;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #1769e0;
+}
+/* Main page sections */
+
+.container.py-5 {
+  background-color: #e8f1fb;
+}
+
+/* Destination cards */
+
+.destination-card {
+  background-color: #ffffff;
+  border: 1px solid #dce8f5;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(23, 43, 77, 0.08);
+}
+
+/* Explore and wishlist headings */
+
+h2 {
+  color: #173b68;
+}
+
+/* Detail information cards */
+
+.reach-card,
+.features-section {
+  background-color: #dceafb;
+}
+
+/* Footer */
+
+.footer-section {
+  background-color: #dceafb;
+}
+
+/* Destination Details Page */
+
+.destination-hero {
+  height: 400px;
+  position: relative;
+  overflow: hidden;
+}
+
+.destination-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.destination-hero-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 30, 55, 0.75),
+    rgba(10, 30, 55, 0.15)
+  );
+  color: white;
+}
+
+.destination-hero h1 {
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.destination-hero p {
+  font-size: 17px;
+}
+
+.destination-description {
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.wishlist-box {
+  background-color: white;
+  border-radius: 15px;
+  border: 1px solid #dce8f5;
+  box-shadow: 0 5px 20px rgba(23, 43, 77, 0.06);
+}
+
+.info-card {
+  background-color: white;
+  border: 1px solid #dce8f5;
+  border-radius: 15px;
+  padding: 28px;
+  height: 100%;
+  box-shadow: 0 5px 20px rgba(23, 43, 77, 0.05);
+  transition: transform 0.3s ease;
+}
+
+.info-card:hover {
+  transform: translateY(-5px);
+}
+
+.info-card i {
+  font-size: 32px;
+  color: #1769e0;
+}
+
+.info-card h5 {
+  font-weight: 600;
+  margin-top: 15px;
+}
+
+.info-card p {
+  color: #64748b;
+  margin-bottom: 0;
+}
+
+.attraction-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  background-color: white;
+  border: 1px solid #dce8f5;
+  border-radius: 12px;
+  height: 100%;
+}
+
+.attraction-card i {
+  color: #1769e0;
+  font-size: 20px;
+}
+
+.attraction-card h6 {
+  margin: 0;
+  font-weight: 600;
+}
+
+.reach-banner {
+  background-color: #dceafb;
+  border-radius: 18px;
+}
+
+@media (max-width: 768px) {
+  .destination-hero {
+    height: 300px;
+  }
+
+  .destination-hero h1 {
+    font-size: 34px;
+  }
+}
+
+/* How To Reach Page */
+
+.travel-option-card {
+  background-color: white;
+  border: 1px solid #dce8f5;
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 5px 20px rgba(23, 43, 77, 0.06);
+  transition: transform 0.3s ease;
+}
+
+.travel-option-card:hover {
+  transform: translateY(-6px);
+}
+
+.travel-option-icon {
+  width: 65px;
+  height: 65px;
+  background-color: #e8f1fb;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+}
+
+.travel-option-icon i {
+  font-size: 30px;
+  color: #1769e0;
+}
+
+.travel-option-card h4 {
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.travel-option-card h6 {
+  font-weight: 600;
+  color: #173b68;
+  line-height: 1.6;
+}
+
+.travel-option-card p {
+  line-height: 1.7;
+}
+
+.travel-tip {
+  background-color: #dceafb;
+  border-radius: 15px;
+}
+/* Responsive Design */
+
+@media (max-width: 768px) {
+  .hero-section {
+    min-height: 350px;
+    padding: 50px 15px;
+  }
+
+  .hero-section h1 {
+    font-size: 34px;
+  }
+
+  .destination-card img {
+    height: 190px;
+  }
+
+  .destination-hero {
+    height: 280px;
+  }
+
+  .destination-hero h1 {
+    font-size: 32px;
+  }
+
+  .destination-hero p {
+    font-size: 14px;
+  }
+
+  .travel-banner {
+    padding: 55px 15px;
+  }
+
+  .travel-banner h2 {
+    font-size: 28px;
+  }
+
+  .info-card,
+  .travel-option-card {
+    padding: 22px;
+  }
+
+  .reach-banner {
+    padding: 30px 20px !important;
+  }
+
+  .navbar-nav {
+    align-items: flex-start !important;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 991px) {
+  .hero-section h1 {
+    font-size: 42px;
+  }
+}
