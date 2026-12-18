@@ -1,9 +1,59 @@
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import destinations from '../data/destinations';
 
 function Home() {
+
+    const [currentIndex, setCurrentIndex] = useState(0);
+    const [transitionEnabled, setTransitionEnabled] = useState(true);
+
+    // Automatically move every 2 seconds
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setCurrentIndex(prevIndex => prevIndex + 1);
+        }, 2000);
+
+        return () => clearInterval(interval);
+    }, []);
+
+    // Reset to the first slide without showing a backward jump
+    useEffect(() => {
+        if (!transitionEnabled) {
+            const timeout = setTimeout(() => {
+                setTransitionEnabled(true);
+            }, 50);
+
+            return () => clearTimeout(timeout);
+        }
+    }, [transitionEnabled]);
+
+    const handleTransitionEnd = () => {
+        if (currentIndex === destinations.length) {
+            setTransitionEnabled(false);
+            setCurrentIndex(0);
+        }
+    };
+
+    const previousSlide = () => {
+        if (currentIndex === 0) {
+            setTransitionEnabled(false);
+            setCurrentIndex(destinations.length - 1);
+        } else {
+            setCurrentIndex(prevIndex => prevIndex - 1);
+        }
+    };
+
+    const nextSlide = () => {
+        setCurrentIndex(prevIndex => prevIndex + 1);
+    };
+
+    // Add the first destination again at the end
+    const carouselDestinations = [
+        ...destinations,
+        destinations[0]
+    ];
+
     return (
         <>
             <section className="hero-section">
@@ -17,6 +67,8 @@ function Home() {
                 </div>
             </section>
 
+            {/* Popular Destinations Carousel */}
+
             <section className="container py-5">
                 <div className="text-center mb-4">
                     <h2 className="fw-bold">Popular Destinations</h2>
@@ -25,25 +77,59 @@ function Home() {
                     </p>
                 </div>
 
-                <div className="row g-4">
-                    {destinations.map(destination => (
-                        <div className="col-md-4 col-lg-3" key={destination.id}>
-                            <div className="card destination-card h-100">
-                                <img
-                                    src={destination.image}
-                                    className="card-img-top"
-                                    alt={destination.name}
-                                />
+                <div className="destination-carousel">
 
-                                <div className="card-body text-center">
-                                    <h5 className="fw-bold mb-1">{destination.name}</h5>
-                                    <p className="text-muted mb-0">
-                                        {destination.state}, {destination.country}
-                                    </p>
-                                </div>
+                    <div
+                        className="destination-carousel-track"
+                        onTransitionEnd={handleTransitionEnd}
+                        style={{
+                            transform: `translateX(-${currentIndex * 100}%)`,
+                            transition: transitionEnabled
+                                ? 'transform 0.7s ease-in-out'
+                                : 'none'
+                        }}
+                    >
+                        {carouselDestinations.map((destination, index) => (
+                            <div
+                                className="destination-slide"
+                                key={`${destination.id}-${index}`}
+                            >
+                                <Link
+                                    to={`/destination/${destination.id}`}
+                                    className="destination-slide-link"
+                                >
+                                    <img
+                                        src={destination.image}
+                                        alt={destination.name}
+                                    />
+
+                                    <div className="destination-slide-overlay">
+                                        <h2>{destination.name}</h2>
+                                        <p>
+                                            {destination.state}, {destination.country}
+                                        </p>
+                                    </div>
+                                </Link>
                             </div>
-                        </div>
-                    ))}
+                        ))}
+                    </div>
+
+                    <button
+                        className="carousel-arrow carousel-prev"
+                        onClick={previousSlide}
+                        aria-label="Previous destination"
+                    >
+                        <i className="bi bi-chevron-left"></i>
+                    </button>
+
+                    <button
+                        className="carousel-arrow carousel-next"
+                        onClick={nextSlide}
+                        aria-label="Next destination"
+                    >
+                        <i className="bi bi-chevron-right"></i>
+                    </button>
+
                 </div>
             </section>
 
@@ -103,9 +189,6 @@ function Home() {
                     <p className="mt-3">
                         Every destination has a story. Start discovering yours today.
                     </p>
-                    <Link to="/explore" className="btn btn-light mt-3">
-                        Start Exploring
-                    </Link>
                 </div>
             </section>
 

@@ -435,3 +435,115 @@ h2 {
     font-size: 42px;
   }
 }
+
+/* Popular Destinations Carousel */
+
+.destination-carousel {
+    position: relative;
+    width: 100%;
+    height: 430px;
+    overflow: hidden;
+    border-radius: 18px;
+}
+
+.destination-carousel-track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.7s ease-in-out;
+}
+
+.destination-slide {
+    min-width: 100%;
+    height: 100%;
+}
+
+.destination-slide-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    text-decoration: none;
+}
+
+.destination-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.destination-slide-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 50px 30px 30px;
+    color: white;
+    background: linear-gradient(
+        transparent,
+        rgba(0, 0, 0, 0.75)
+    );
+}
+
+.destination-slide-overlay h2 {
+    color: white;
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.destination-slide-overlay p {
+    color: white;
+    margin-bottom: 0;
+    font-size: 16px;
+}
+
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    color: #173b68;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 2;
+    opacity: 0.9;
+}
+
+.carousel-arrow:hover {
+    background: #173b68;
+    color: white;
+}
+
+.carousel-prev {
+    left: 15px;
+}
+
+.carousel-next {
+    right: 15px;
+}
+
+/* Mobile Carousel */
+
+@media (max-width: 768px) {
+    .destination-carousel {
+        height: 280px;
+    }
+
+    .destination-slide-overlay h2 {
+        font-size: 26px;
+    }
+
+    .destination-slide-overlay p {
+        font-size: 13px;
+    }
+
+    .carousel-arrow {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+    }
+}
